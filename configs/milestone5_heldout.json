@@ -1,0 +1,11 @@
+{
+  "graphs": ["arrival_clock", "face_sheet_clock", "arrival_leak"],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "prediction_abs_corr_min": 0.35,
+  "output": "milestone5_heldout_cpu.json",
+  "read_all_of_us": false,
+  "notes": "CPU estimators on the revised held-out graphs. LLM arms stay out until a one-B200 decision cache exists. Coefficients were not taken from the Milestone 4 error table. Prompts are unchanged."
+}

@@ -1,0 +1,15 @@
+{
+  "role_backend": "qwen3-8b",
+  "role_model": "Qwen/Qwen3-8B",
+  "embedding_backend": "qwen3-embedding-0.6b",
+  "embedding_device": "cuda",
+  "device": "cuda",
+  "graphs": ["dev", "heldout"],
+  "seeds": [0, 1, 2, 3],
+  "n": 500,
+  "n_splits": 5,
+  "clip": 0.001,
+  "retrieve_k": 3,
+  "prediction_abs_corr_min": 0.35,
+  "notes": "One GPU with at least 20 GiB. Do not request four B200s. The prompt and the correlation threshold stay as written in the CPU run. No All of Us rows are read."
+}

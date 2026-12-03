@@ -1,0 +1,21 @@
+{
+  "graphs": [
+    "ward_panel",
+    "bay_instrument",
+    "index_collider",
+    "transfer_path",
+    "mixed_board",
+    "response_curve"
+  ],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "workers": 6,
+  "scripted_probes": true,
+  "write_cate": false,
+  "decision_cache": "outputs/milestone6_decisions.json",
+  "output": "milestone6_llm.json",
+  "read_all_of_us": false,
+  "notes": "Run only after both model caches exist. Does not rewrite milestone6_cpu.json. Models are not ranked by treatment-effect error."
+}

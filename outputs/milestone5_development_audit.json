@@ -1,0 +1,801 @@
+{
+  "protocol": "revised-diagnostic-v1",
+  "n_development_cases": 40,
+  "primary_denominator": "all 40 cases; invalid JSON and truncated outputs count as role failures",
+  "archived_macro_f1_denominator": "valid JSON only; a truncated output is included when its JSON parsed",
+  "prompts_were_not_edited": true,
+  "raw_responses": "left in each source file under records[].raw_text",
+  "exclusions": {
+    "mistral-small-3.2-24b": "mistralai/Mistral-Small-3.2-24B-Instruct-2506 did not load on one B200. The Pixtral processor required torchvision, the matching torchvision build still had no preprocessor config, and the tokenizer had no chat template after the weights loaded. It was skipped because it could not be loaded reliably.",
+    "multi_gpu": "Qwen3-235B-A22B-Thinking-2507-FP8, DeepSeek-V4-Flash, and Qwen3.5-397B-A17B-FP8 needed two to four B200 GPUs. The queue for that allocation was about four days, and the comparison was limited to one B200. The 4-bit AWQ checkpoint is the one-GPU run that replaced the FP8 235B plan. Those three models were not started."
+  },
+  "models": [
+    {
+      "name": "qwen3-8b",
+      "file": "milestone4_diagnostic_qwen_results.json",
+      "model_id": "Qwen/Qwen3-8B",
+      "quantization": "bf16",
+      "decoding": "greedy, do_sample false",
+      "generation_limit": 800,
+      "template": "official Qwen3 chat template, enable_thinking false",
+      "source": "C:\\Users\\elyas\\OneDrive\\Desktop\\ACM_Transaction_2026\\CARE-TRACE\\outputs\\milestone4_diagnostic_qwen_results.json",
+      "bytes": 179552,
+      "revision": null,
+      "file_quantization": null,
+      "file_sampling": null,
+      "file_generation_limit": null,
+      "n_records": 160,
+      "raw_responses_retained": true,
+      "arms": {
+        "no_retrieval": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.0,
+            "empty_citation_rate": 1.0,
+            "raw_role_accuracy": 0.325,
+            "raw_role_accuracy_among_parsed": 0.325,
+            "raw_role_macro_f1": 0.22998290225180984,
+            "adjustment_precision": 0.7333333333333333,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.15,
+            "final_abstention_rate": 0.15
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.325,
+            "primary_macro_f1": 0.22998290225180984,
+            "archived_macro_f1": 0.22998290225180984
+          }
+        },
+        "bm25": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.95,
+            "empty_citation_rate": 0.025,
+            "raw_role_accuracy": 0.45,
+            "raw_role_accuracy_among_parsed": 0.45,
+            "raw_role_macro_f1": 0.38095238095238093,
+            "adjustment_precision": 0.5789473684210527,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.05,
+            "final_abstention_rate": 0.05
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.45,
+            "primary_macro_f1": 0.38095238095238093,
+            "archived_macro_f1": 0.38095238095238093
+          }
+        },
+        "qwen_embedding": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.9,
+            "empty_citation_rate": 0.075,
+            "raw_role_accuracy": 0.35,
+            "raw_role_accuracy_among_parsed": 0.35,
+            "raw_role_macro_f1": 0.2578231292517007,
+            "adjustment_precision": 0.5714285714285714,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.025,
+            "final_abstention_rate": 0.025
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.35,
+            "primary_macro_f1": 0.2578231292517007,
+            "archived_macro_f1": 0.2578231292517007
+          }
+        },
+        "oracle_passages": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.975,
+            "empty_citation_rate": 0.025,
+            "raw_role_accuracy": 0.45,
+            "raw_role_accuracy_among_parsed": 0.45,
+            "raw_role_macro_f1": 0.3697889412175126,
+            "adjustment_precision": 0.6,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.025,
+            "final_abstention_rate": 0.025
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.45,
+            "primary_macro_f1": 0.3697889412175126,
+            "archived_macro_f1": 0.3697889412175126
+          }
+        }
+      },
+      "oracle_adjustment_misses": []
+    },
+    {
+      "name": "llama-3.3-70b",
+      "file": "milestone4_diagnostic_llama_results.json",
+      "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "quantization": "bf16",
+      "decoding": "greedy, do_sample false",
+      "generation_limit": 800,
+      "template": "official Llama 3 chat template",
+      "source": "C:\\Users\\elyas\\OneDrive\\Desktop\\ACM_Transaction_2026\\CARE-TRACE\\outputs\\milestone4_diagnostic_llama_results.json",
+      "bytes": 176015,
+      "revision": null,
+      "file_quantization": null,
+      "file_sampling": null,
+      "file_generation_limit": null,
+      "n_records": 160,
+      "raw_responses_retained": true,
+      "arms": {
+        "no_retrieval": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.0,
+            "empty_citation_rate": 1.0,
+            "raw_role_accuracy": 0.375,
+            "raw_role_accuracy_among_parsed": 0.375,
+            "raw_role_macro_f1": 0.269348095513509,
+            "adjustment_precision": 0.631578947368421,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.0,
+            "final_abstention_rate": 0.0
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.375,
+            "primary_macro_f1": 0.269348095513509,
+            "archived_macro_f1": 0.269348095513509
+          }
+        },
+        "bm25": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.975,
+            "empty_citation_rate": 0.025,
+            "raw_role_accuracy": 0.425,
+            "raw_role_accuracy_among_parsed": 0.425,
+            "raw_role_macro_f1": 0.3264578558696206,
+            "adjustment_precision": 0.55,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.0,
+            "final_abstention_rate": 0.0
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.425,
+            "primary_macro_f1": 0.3264578558696206,
+            "archived_macro_f1": 0.3264578558696206
+          }
+        },
+        "qwen_embedding": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.85,
+            "empty_citation_rate": 0.125,
+            "raw_role_accuracy": 0.475,
+            "raw_role_accuracy_among_parsed": 0.475,
+            "raw_role_macro_f1": 0.39758672699849174,
+            "adjustment_precision": 0.6,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.0,
+            "final_abstention_rate": 0.0
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.475,
+            "primary_macro_f1": 0.39758672699849174,
+            "archived_macro_f1": 0.39758672699849174
+          }
+        },
+        "oracle_passages": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 1.0,
+            "empty_citation_rate": 0.0,
+            "raw_role_accuracy": 0.55,
+            "raw_role_accuracy_among_parsed": 0.55,
+            "raw_role_macro_f1": 0.5005411255411255,
+            "adjustment_precision": 0.6,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.0,
+            "final_abstention_rate": 0.0
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.55,
+            "primary_macro_f1": 0.5005411255411255,
+            "archived_macro_f1": 0.5005411255411255
+          }
+        }
+      },
+      "oracle_adjustment_misses": []
+    },
+    {
+      "name": "gpt-oss-120b",
+      "file": "milestone4_diagnostic_gpt_results.json",
+      "model_id": "openai/gpt-oss-120b",
+      "quantization": "native mxfp4, dtype auto, not cast to bf16",
+      "decoding": "greedy, do_sample false, reasoning_effort low",
+      "generation_limit": 800,
+      "template": "official gpt-oss chat template",
+      "source": "C:\\Users\\elyas\\OneDrive\\Desktop\\ACM_Transaction_2026\\CARE-TRACE\\outputs\\milestone4_diagnostic_gpt_results.json",
+      "bytes": 243367,
+      "revision": null,
+      "file_quantization": null,
+      "file_sampling": null,
+      "file_generation_limit": null,
+      "n_records": 160,
+      "raw_responses_retained": true,
+      "arms": {
+        "no_retrieval": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.0,
+            "empty_citation_rate": 1.0,
+            "raw_role_accuracy": 0.425,
+            "raw_role_accuracy_among_parsed": 0.425,
+            "raw_role_macro_f1": 0.3656977942692229,
+            "adjustment_precision": 0.6875,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.1,
+            "final_abstention_rate": 0.1
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.425,
+            "primary_macro_f1": 0.3656977942692229,
+            "archived_macro_f1": 0.3656977942692229
+          }
+        },
+        "bm25": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.925,
+            "empty_citation_rate": 0.025,
+            "raw_role_accuracy": 0.675,
+            "raw_role_accuracy_among_parsed": 0.675,
+            "raw_role_macro_f1": 0.6460826754944401,
+            "adjustment_precision": 0.7142857142857143,
+            "adjustment_recall": 0.8333333333333334,
+            "model_abstention_rate": 0.025,
+            "final_abstention_rate": 0.025
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.675,
+            "primary_macro_f1": 0.6460826754944401,
+            "archived_macro_f1": 0.6460826754944401
+          }
+        },
+        "qwen_embedding": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.775,
+            "empty_citation_rate": 0.225,
+            "raw_role_accuracy": 0.725,
+            "raw_role_accuracy_among_parsed": 0.725,
+            "raw_role_macro_f1": 0.7233560090702948,
+            "adjustment_precision": 0.8571428571428571,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.225,
+            "final_abstention_rate": 0.225
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.725,
+            "primary_macro_f1": 0.7233560090702948,
+            "archived_macro_f1": 0.7233560090702948
+          }
+        },
+        "oracle_passages": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.8,
+            "empty_citation_rate": 0.2,
+            "raw_role_accuracy": 0.675,
+            "raw_role_accuracy_among_parsed": 0.675,
+            "raw_role_macro_f1": 0.6650710400710401,
+            "adjustment_precision": 0.8571428571428571,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.275,
+            "final_abstention_rate": 0.275
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.675,
+            "primary_macro_f1": 0.6650710400710401,
+            "archived_macro_f1": 0.6650710400710401
+          }
+        }
+      },
+      "oracle_adjustment_misses": []
+    },
+    {
+      "name": "qwen3-32b",
+      "file": "milestone4_diagnostic_qwen3_32b_results.json",
+      "model_id": "Qwen/Qwen3-32B",
+      "quantization": "bf16",
+      "decoding": "greedy, do_sample false",
+      "generation_limit": 800,
+      "template": "official Qwen3 chat template, enable_thinking false",
+      "source": "C:\\Users\\elyas\\OneDrive\\Desktop\\ACM_Transaction_2026\\CARE-TRACE\\outputs\\milestone4_diagnostic_qwen3_32b_results.json",
+      "bytes": 177274,
+      "revision": null,
+      "file_quantization": null,
+      "file_sampling": null,
+      "file_generation_limit": null,
+      "n_records": 160,
+      "raw_responses_retained": true,
+      "arms": {
+        "no_retrieval": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.0,
+            "empty_citation_rate": 1.0,
+            "raw_role_accuracy": 0.35,
+            "raw_role_accuracy_among_parsed": 0.35,
+            "raw_role_macro_f1": 0.2755602240896359,
+            "adjustment_precision": 0.8461538461538461,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.25,
+            "final_abstention_rate": 0.25
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.35,
+            "primary_macro_f1": 0.2755602240896359,
+            "archived_macro_f1": 0.2755602240896359
+          }
+        },
+        "bm25": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.875,
+            "empty_citation_rate": 0.1,
+            "raw_role_accuracy": 0.425,
+            "raw_role_accuracy_among_parsed": 0.425,
+            "raw_role_macro_f1": 0.348143919572491,
+            "adjustment_precision": 0.6875,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.125,
+            "final_abstention_rate": 0.125
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.425,
+            "primary_macro_f1": 0.348143919572491,
+            "archived_macro_f1": 0.348143919572491
+          }
+        },
+        "qwen_embedding": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 0.975,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 0.975,
+            "citation_supported_rate": 0.8,
+            "empty_citation_rate": 0.15,
+            "raw_role_accuracy": 0.4,
+            "raw_role_accuracy_among_parsed": 0.41025641025641024,
+            "raw_role_macro_f1": 0.37285016570730856,
+            "adjustment_precision": 0.6875,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.15,
+            "final_abstention_rate": 0.15
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 39,
+            "json_invalid": 1,
+            "truncated": 0,
+            "primary_role_accuracy": 0.4,
+            "primary_macro_f1": 0.3697580197580198,
+            "archived_macro_f1": 0.37285016570730856
+          }
+        },
+        "oracle_passages": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.975,
+            "empty_citation_rate": 0.025,
+            "raw_role_accuracy": 0.575,
+            "raw_role_accuracy_among_parsed": 0.575,
+            "raw_role_macro_f1": 0.555708680233227,
+            "adjustment_precision": 0.75,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.025,
+            "final_abstention_rate": 0.025
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.575,
+            "primary_macro_f1": 0.555708680233227,
+            "archived_macro_f1": 0.555708680233227
+          }
+        }
+      },
+      "oracle_adjustment_misses": []
+    },
+    {
+      "name": "deepseek-r1-qwen-32b",
+      "file": "milestone4_diagnostic_deepseek_r1_results.json",
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+      "quantization": "bf16",
+      "decoding": "greedy, do_sample false",
+      "generation_limit": 4096,
+      "template": "official template, think block opened, last JSON object parsed",
+      "source": "C:\\Users\\elyas\\OneDrive\\Desktop\\ACM_Transaction_2026\\CARE-TRACE\\outputs\\milestone4_diagnostic_deepseek_r1_results.json",
+      "bytes": 542249,
+      "revision": null,
+      "file_quantization": null,
+      "file_sampling": null,
+      "file_generation_limit": null,
+      "n_records": 160,
+      "raw_responses_retained": true,
+      "arms": {
+        "no_retrieval": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.0,
+            "empty_citation_rate": 1.0,
+            "raw_role_accuracy": 0.4,
+            "raw_role_accuracy_among_parsed": 0.4,
+            "raw_role_macro_f1": 0.3316003324406686,
+            "adjustment_precision": 0.7058823529411765,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.2,
+            "final_abstention_rate": 0.2
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.4,
+            "primary_macro_f1": 0.3316003324406686,
+            "archived_macro_f1": 0.3316003324406686
+          }
+        },
+        "bm25": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.875,
+            "empty_citation_rate": 0.1,
+            "raw_role_accuracy": 0.475,
+            "raw_role_accuracy_among_parsed": 0.475,
+            "raw_role_macro_f1": 0.3828300550989627,
+            "adjustment_precision": 0.625,
+            "adjustment_recall": 0.8333333333333334,
+            "model_abstention_rate": 0.05,
+            "final_abstention_rate": 0.05
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.475,
+            "primary_macro_f1": 0.3828300550989627,
+            "archived_macro_f1": 0.3828300550989627
+          }
+        },
+        "qwen_embedding": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.825,
+            "empty_citation_rate": 0.175,
+            "raw_role_accuracy": 0.625,
+            "raw_role_accuracy_among_parsed": 0.625,
+            "raw_role_macro_f1": 0.5669298022239199,
+            "adjustment_precision": 0.6875,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.15,
+            "final_abstention_rate": 0.15
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.625,
+            "primary_macro_f1": 0.5669298022239199,
+            "archived_macro_f1": 0.5669298022239199
+          }
+        },
+        "oracle_passages": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 1.0,
+            "truncation_rate": 0.0,
+            "citation_valid_rate": 1.0,
+            "citation_supported_rate": 0.975,
+            "empty_citation_rate": 0.025,
+            "raw_role_accuracy": 0.575,
+            "raw_role_accuracy_among_parsed": 0.575,
+            "raw_role_macro_f1": 0.48879551820728295,
+            "adjustment_precision": 0.6666666666666666,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.1,
+            "final_abstention_rate": 0.1
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 40,
+            "json_invalid": 0,
+            "truncated": 0,
+            "primary_role_accuracy": 0.575,
+            "primary_macro_f1": 0.48879551820728295,
+            "archived_macro_f1": 0.48879551820728295
+          }
+        }
+      },
+      "oracle_adjustment_misses": []
+    },
+    {
+      "name": "qwen3-235b-awq",
+      "file": "milestone4_diagnostic_qwen235_awq_results.json",
+      "model_id": "QuantTrio/Qwen3-235B-A22B-Thinking-2507-AWQ",
+      "quantization": "awq",
+      "decoding": "temperature 0.6, top_p 0.95, top_k 20, seed 0; greedy is not used",
+      "generation_limit": 4096,
+      "template": "official Qwen3 chat template, enable_thinking true, context 8192",
+      "source": "C:\\Users\\elyas\\OneDrive\\Desktop\\ACM_Transaction_2026\\CARE-TRACE\\outputs\\milestone4_diagnostic_qwen235_awq_results.json",
+      "bytes": 1893701,
+      "revision": "38e8e75808020b2c9be573c19629a4d02cd8e8aa",
+      "file_quantization": "awq",
+      "file_sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "seed": 0
+      },
+      "file_generation_limit": 4096,
+      "n_records": 160,
+      "raw_responses_retained": true,
+      "arms": {
+        "no_retrieval": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 0.925,
+            "truncation_rate": 0.15,
+            "citation_valid_rate": 0.925,
+            "citation_supported_rate": 0.0,
+            "empty_citation_rate": 0.925,
+            "raw_role_accuracy": 0.425,
+            "raw_role_accuracy_among_parsed": 0.4594594594594595,
+            "raw_role_macro_f1": 0.38566195709052853,
+            "adjustment_precision": 0.6,
+            "adjustment_recall": 1.0,
+            "model_abstention_rate": 0.15,
+            "final_abstention_rate": 0.15
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 37,
+            "json_invalid": 3,
+            "truncated": 6,
+            "primary_role_accuracy": 0.425,
+            "primary_macro_f1": 0.37528344671201813,
+            "archived_macro_f1": 0.38566195709052853
+          }
+        },
+        "bm25": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 0.875,
+            "truncation_rate": 0.15,
+            "citation_valid_rate": 0.875,
+            "citation_supported_rate": 0.825,
+            "empty_citation_rate": 0.05,
+            "raw_role_accuracy": 0.75,
+            "raw_role_accuracy_among_parsed": 0.8571428571428571,
+            "raw_role_macro_f1": 0.8537573537573538,
+            "adjustment_precision": 0.9090909090909091,
+            "adjustment_recall": 0.8333333333333334,
+            "model_abstention_rate": 0.2,
+            "final_abstention_rate": 0.2
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 35,
+            "json_invalid": 5,
+            "truncated": 6,
+            "primary_role_accuracy": 0.725,
+            "primary_macro_f1": 0.7801642801642802,
+            "archived_macro_f1": 0.8537573537573538
+          }
+        },
+        "qwen_embedding": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 0.9,
+            "truncation_rate": 0.15,
+            "citation_valid_rate": 0.9,
+            "citation_supported_rate": 0.8,
+            "empty_citation_rate": 0.075,
+            "raw_role_accuracy": 0.7,
+            "raw_role_accuracy_among_parsed": 0.7777777777777778,
+            "raw_role_macro_f1": 0.7785714285714286,
+            "adjustment_precision": 1.0,
+            "adjustment_recall": 0.8333333333333334,
+            "model_abstention_rate": 0.175,
+            "final_abstention_rate": 0.175
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 36,
+            "json_invalid": 4,
+            "truncated": 6,
+            "primary_role_accuracy": 0.675,
+            "primary_macro_f1": 0.7187384044526901,
+            "archived_macro_f1": 0.7785714285714286
+          }
+        },
+        "oracle_passages": {
+          "stored_summary": {
+            "n": 40,
+            "json_validity": 0.9,
+            "truncation_rate": 0.1,
+            "citation_valid_rate": 0.9,
+            "citation_supported_rate": 0.85,
+            "empty_citation_rate": 0.05,
+            "raw_role_accuracy": 0.775,
+            "raw_role_accuracy_among_parsed": 0.8611111111111112,
+            "raw_role_macro_f1": 0.8554421768707483,
+            "adjustment_precision": 1.0,
+            "adjustment_recall": 0.9166666666666666,
+            "model_abstention_rate": 0.15,
+            "final_abstention_rate": 0.15
+          },
+          "primary": {
+            "n": 40,
+            "n_primary": 40,
+            "n_archived_macro_f1": 36,
+            "json_invalid": 4,
+            "truncated": 4,
+            "primary_role_accuracy": 0.775,
+            "primary_macro_f1": 0.8132343846629562,
+            "archived_macro_f1": 0.8554421768707483
+          }
+        }
+      },
+      "oracle_adjustment_misses": [
+        {
+          "case_id": "c02",
+          "display_name": "arrival oxygen saturation",
+          "true_role": "confounder",
+          "known_timing": "baseline",
+          "generated_role": null,
+          "generated_adjustment": null,
+          "final_adjustment": "abstain",
+          "json_valid": false,
+          "truncated": true,
+          "citation_status": "unavailable",
+          "rejection": "output truncation"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "fit_heldout_ate": false,
+  "max_new_tokens": 800,
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "models": ["mistral-small-3.2-24b"],
+  "output": "milestone4_diagnostic_mistral_small_results.json"
+}

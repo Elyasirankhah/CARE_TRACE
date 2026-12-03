@@ -1,0 +1,8 @@
+{
+  "fit_heldout_ate": false,
+  "max_new_tokens": 800,
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "models": ["qwen3-8b", "llama-3.3-70b", "gpt-oss-120b"],
+  "output": "milestone4_diagnostic_results.json",
+  "notes": "Development cases only. Does not overwrite the failed Qwen GPU file or the CPU files. Held-out treatment effects stay locked."
+}

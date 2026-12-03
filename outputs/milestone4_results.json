@@ -1,0 +1,2385 @@
+{
+  "role_backend": "development_reader",
+  "embedding_backend": "hashing",
+  "qwen3_8b_loaded": false,
+  "estimand": "static ATE",
+  "estimator": "cross_fit_aipw",
+  "retrieval": {
+    "dev": {
+      "tfidf": {
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "k": 3,
+        "n_queries": 11
+      },
+      "bm25": {
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "k": 3,
+        "n_queries": 11
+      },
+      "faiss": {
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "k": 3,
+        "n_queries": 11
+      }
+    },
+    "heldout": {
+      "tfidf": {
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "k": 3,
+        "n_queries": 11
+      },
+      "bm25": {
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "k": 3,
+        "n_queries": 11
+      },
+      "faiss": {
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "k": 3,
+        "n_queries": 11
+      }
+    }
+  },
+  "classification": {
+    "dev": {
+      "care_trace": {
+        "macro_f1": 1.0,
+        "per_role": {
+          "confounder": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 1.0,
+        "adjustment_recall": 1.0,
+        "n_adjust": 2,
+        "citation_failures": 0
+      },
+      "care_trace_shuffled": {
+        "macro_f1": 0.0,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        },
+        "abstention_recall": 0.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 2,
+        "citation_failures": 0
+      },
+      "care_trace_irrelevant": {
+        "macro_f1": 0.02380952380952381,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666669,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 0,
+        "citation_failures": 0
+      },
+      "care_trace_incorrect": {
+        "macro_f1": 0.42857142857142855,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 1,
+        "citation_failures": 0
+      },
+      "llm_no_evidence": {
+        "macro_f1": 0.02380952380952381,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666669,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 0,
+        "citation_failures": 0
+      }
+    },
+    "heldout": {
+      "care_trace": {
+        "macro_f1": 1.0,
+        "per_role": {
+          "confounder": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 1.0,
+        "adjustment_recall": 1.0,
+        "n_adjust": 2,
+        "citation_failures": 0
+      },
+      "care_trace_shuffled": {
+        "macro_f1": 0.0,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        },
+        "abstention_recall": 0.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 2,
+        "citation_failures": 0
+      },
+      "care_trace_irrelevant": {
+        "macro_f1": 0.02380952380952381,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666669,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 0,
+        "citation_failures": 0
+      },
+      "care_trace_incorrect": {
+        "macro_f1": 0.42857142857142855,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 1,
+        "citation_failures": 0
+      },
+      "llm_no_evidence": {
+        "macro_f1": 0.02380952380952381,
+        "per_role": {
+          "confounder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "outcome_predictor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "instrument": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "mediator": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "collider": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "irrelevant": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1": 0.16666666666666669,
+            "support": 1
+          }
+        },
+        "abstention_recall": 1.0,
+        "adjustment_precision": 0.0,
+        "adjustment_recall": 0.0,
+        "n_adjust": 0,
+        "citation_failures": 0
+      }
+    }
+  },
+  "column_sets_first_seed": {
+    "dev": {
+      "demographics": [
+        "d_age",
+        "d_sex"
+      ],
+      "full_clinical": [
+        "d_sex",
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_noise"
+      ],
+      "prediction": [
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_function",
+        "d_note",
+        "d_labs",
+        "d_proxy"
+      ],
+      "llm_no_evidence": [
+        "d_age",
+        "d_sex"
+      ],
+      "care_trace": [
+        "d_age",
+        "d_sex",
+        "d_severity",
+        "d_comorbidity"
+      ],
+      "care_trace_shuffled": [
+        "d_age",
+        "d_sex",
+        "d_site",
+        "d_proxy"
+      ],
+      "care_trace_irrelevant": [
+        "d_age",
+        "d_sex"
+      ],
+      "care_trace_incorrect": [
+        "d_age",
+        "d_sex",
+        "d_note"
+      ],
+      "oracle": [
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    "heldout": {
+      "demographics": [
+        "h_age",
+        "h_sex"
+      ],
+      "full_clinical": [
+        "h_sex",
+        "h_severity",
+        "h_comorbidity",
+        "h_predictor",
+        "h_site",
+        "h_noise"
+      ],
+      "prediction": [
+        "h_severity",
+        "h_comorbidity",
+        "h_function",
+        "h_note",
+        "h_labs",
+        "h_proxy"
+      ],
+      "llm_no_evidence": [
+        "h_age",
+        "h_sex"
+      ],
+      "care_trace": [
+        "h_age",
+        "h_sex",
+        "h_severity",
+        "h_comorbidity"
+      ],
+      "care_trace_shuffled": [
+        "h_age",
+        "h_sex",
+        "h_site",
+        "h_proxy"
+      ],
+      "care_trace_irrelevant": [
+        "h_age",
+        "h_sex"
+      ],
+      "care_trace_incorrect": [
+        "h_age",
+        "h_sex",
+        "h_note"
+      ],
+      "oracle": [
+        "h_severity",
+        "h_comorbidity"
+      ]
+    }
+  },
+  "heldout_summary": {
+    "demographics": {
+      "n": 4,
+      "bias": 2.517109781447304,
+      "rmse": 2.5236752279780394,
+      "mae": 2.517109781447304,
+      "coverage": 0.0,
+      "mean_width": 0.7815506627627123
+    },
+    "full_clinical": {
+      "n": 4,
+      "bias": -0.04074270554169018,
+      "rmse": 0.14676196900581293,
+      "mae": 0.12390635384408927,
+      "coverage": 1.0,
+      "mean_width": 0.5154012065417592
+    },
+    "prediction": {
+      "n": 4,
+      "bias": -2.2972598318702113,
+      "rmse": 2.297274730277025,
+      "mae": 2.2972598318702113,
+      "coverage": 0.0,
+      "mean_width": 0.057722462029580895
+    },
+    "llm_no_evidence": {
+      "n": 4,
+      "bias": 2.517109781447304,
+      "rmse": 2.5236752279780394,
+      "mae": 2.517109781447304,
+      "coverage": 0.0,
+      "mean_width": 0.7815506627627123
+    },
+    "care_trace": {
+      "n": 4,
+      "bias": 0.2013983905110891,
+      "rmse": 0.3546373604769339,
+      "mae": 0.23676903353185963,
+      "coverage": 1.0,
+      "mean_width": 1.0201880095335523
+    },
+    "care_trace_shuffled": {
+      "n": 4,
+      "bias": 5.638800836747503,
+      "rmse": 5.678241117173623,
+      "mae": 5.638800836747503,
+      "coverage": 0.0,
+      "mean_width": 0.5247958810512237
+    },
+    "care_trace_irrelevant": {
+      "n": 4,
+      "bias": 2.517109781447304,
+      "rmse": 2.5236752279780394,
+      "mae": 2.517109781447304,
+      "coverage": 0.0,
+      "mean_width": 0.7815506627627123
+    },
+    "care_trace_incorrect": {
+      "n": 4,
+      "bias": -3.5430950683232787,
+      "rmse": 3.5451757720690655,
+      "mae": 3.5430950683232787,
+      "coverage": 0.0,
+      "mean_width": 0.3522568694337415
+    },
+    "oracle": {
+      "n": 4,
+      "bias": 0.1558310740529097,
+      "rmse": 0.27308820597315847,
+      "mae": 0.19491363118399613,
+      "coverage": 1.0,
+      "mean_width": 0.8735432686977693
+    }
+  },
+  "heldout_diagnostics": {
+    "demographics": {
+      "mean_ess_ratio": 0.9895178104314963,
+      "mean_propensity_auroc": 0.4994435265352486,
+      "mean_max_abs_smd": 0.11461261481091237
+    },
+    "full_clinical": {
+      "mean_ess_ratio": 0.2767553994360078,
+      "mean_propensity_auroc": 0.8606449826728046,
+      "mean_max_abs_smd": 1.2557283806625827
+    },
+    "prediction": {
+      "mean_ess_ratio": 0.9998159197492444,
+      "mean_propensity_auroc": 1.0,
+      "mean_max_abs_smd": 19.93110012637419
+    },
+    "llm_no_evidence": {
+      "mean_ess_ratio": 0.9895178104314963,
+      "mean_propensity_auroc": 0.4994435265352486,
+      "mean_max_abs_smd": 0.11461261481091237
+    },
+    "care_trace": {
+      "mean_ess_ratio": 0.37295187006447805,
+      "mean_propensity_auroc": 0.8098113504904707,
+      "mean_max_abs_smd": 1.2557283806625827
+    },
+    "care_trace_shuffled": {
+      "mean_ess_ratio": 0.9999721149389798,
+      "mean_propensity_auroc": 1.0,
+      "mean_max_abs_smd": 19.93110012637419
+    },
+    "care_trace_irrelevant": {
+      "mean_ess_ratio": 0.9895178104314963,
+      "mean_propensity_auroc": 0.4994435265352486,
+      "mean_max_abs_smd": 0.11461261481091237
+    },
+    "care_trace_incorrect": {
+      "mean_ess_ratio": 0.14376353299376843,
+      "mean_propensity_auroc": 0.9761689551324515,
+      "mean_max_abs_smd": 2.870840693143168
+    },
+    "oracle": {
+      "mean_ess_ratio": 0.4120438555231742,
+      "mean_propensity_auroc": 0.8121434322763796,
+      "mean_max_abs_smd": 1.2557283806625827
+    }
+  },
+  "negative_control_contrasts": {
+    "shuffled_versus_care_trace": {
+      "reference": "care_trace",
+      "challenger": "care_trace_shuffled",
+      "mae_reference": 0.23676903353185963,
+      "mae_challenger": 5.638800836747503,
+      "mae_gap_reference_minus_challenger": -5.402031803215644,
+      "mae_gap_se": 0.2521706867857943,
+      "challenger_wins_beyond_mc_error": false,
+      "n_seeds": 4
+    },
+    "irrelevant_versus_care_trace": {
+      "reference": "care_trace",
+      "challenger": "care_trace_irrelevant",
+      "mae_reference": 0.23676903353185963,
+      "mae_challenger": 2.517109781447304,
+      "mae_gap_reference_minus_challenger": -2.280340747915444,
+      "mae_gap_se": 0.12808541940141863,
+      "challenger_wins_beyond_mc_error": false,
+      "n_seeds": 4
+    },
+    "incorrect_versus_care_trace": {
+      "reference": "care_trace",
+      "challenger": "care_trace_incorrect",
+      "mae_reference": 0.23676903353185963,
+      "mae_challenger": 3.5430950683232787,
+      "mae_gap_reference_minus_challenger": -3.306326034791419,
+      "mae_gap_se": 0.15996872603937334,
+      "challenger_wins_beyond_mc_error": false,
+      "n_seeds": 4
+    }
+  },
+  "rows": [
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "demographics",
+      "estimate": 3.828972029551841,
+      "ci_low": 3.4569101319246336,
+      "ci_high": 4.201033927179048,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.233972029551841,
+      "bias_draw": 2.233972029551841,
+      "ess": 495.64018216647673,
+      "ess_ratio": 0.9912803643329535,
+      "propensity_auroc": 0.5253076443007793,
+      "max_abs_smd": 0.1840728561623339,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "full_clinical",
+      "estimate": 1.6020238299516931,
+      "ci_low": 1.4591741097184772,
+      "ci_high": 1.744873550184909,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.007023829951693372,
+      "bias_draw": 0.007023829951693372,
+      "ess": 203.831855946235,
+      "ess_ratio": 0.40766371189247,
+      "propensity_auroc": 0.884671392680546,
+      "max_abs_smd": 1.3115918077355138,
+      "n_columns": 6,
+      "columns": [
+        "d_sex",
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_noise"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "prediction",
+      "estimate": -0.4498318368668115,
+      "ci_low": -0.47941301448404755,
+      "ci_high": -0.42025065924957544,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.0448318368668112,
+      "bias_draw": -2.0448318368668112,
+      "ess": 499.9218897930707,
+      "ess_ratio": 0.9998437795861415,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.247237675309627,
+      "n_columns": 7,
+      "columns": [
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_function",
+        "d_note",
+        "d_labs",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "llm_no_evidence",
+      "estimate": 3.828972029551841,
+      "ci_low": 3.4569101319246336,
+      "ci_high": 4.201033927179048,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.233972029551841,
+      "bias_draw": 2.233972029551841,
+      "ess": 495.64018216647673,
+      "ess_ratio": 0.9912803643329535,
+      "propensity_auroc": 0.5253076443007793,
+      "max_abs_smd": 0.1840728561623339,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "care_trace",
+      "estimate": 1.5821098008479044,
+      "ci_low": 1.3313478928523295,
+      "ci_high": 1.8328717088434794,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.012890199152095327,
+      "bias_draw": -0.012890199152095327,
+      "ess": 301.91846579518153,
+      "ess_ratio": 0.6038369315903631,
+      "propensity_auroc": 0.8192379702677185,
+      "max_abs_smd": 1.3115918077355138,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "care_trace_shuffled",
+      "estimate": 6.582817274219606,
+      "ci_low": 6.335912606625515,
+      "ci_high": 6.8297219418136965,
+      "truth": 1.5949999999999998,
+      "abs_error": 4.987817274219606,
+      "bias_draw": 4.987817274219606,
+      "ess": 499.9870514567065,
+      "ess_ratio": 0.999974102913413,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.247237675309627,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_site",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "care_trace_irrelevant",
+      "estimate": 3.828972029551841,
+      "ci_low": 3.4569101319246336,
+      "ci_high": 4.201033927179048,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.233972029551841,
+      "bias_draw": 2.233972029551841,
+      "ess": 495.64018216647673,
+      "ess_ratio": 0.9912803643329535,
+      "propensity_auroc": 0.5253076443007793,
+      "max_abs_smd": 0.1840728561623339,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.748696538195541,
+      "ci_low": -1.845047269749983,
+      "ci_high": -1.6523458066410992,
+      "truth": 1.5949999999999998,
+      "abs_error": 3.343696538195541,
+      "bias_draw": -3.343696538195541,
+      "ess": 122.05509378615452,
+      "ess_ratio": 0.24411018757230904,
+      "propensity_auroc": 0.9755964858939687,
+      "max_abs_smd": 2.7712638734228237,
+      "n_columns": 3,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_note"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 0,
+      "arm": "oracle",
+      "estimate": 1.5835391642389123,
+      "ci_low": 1.3485330441984424,
+      "ci_high": 1.8185452842793821,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.011460835761087473,
+      "bias_draw": -0.011460835761087473,
+      "ess": 310.0779001792164,
+      "ess_ratio": 0.6201558003584328,
+      "propensity_auroc": 0.8187739034420957,
+      "max_abs_smd": 1.3115918077355138,
+      "n_columns": 2,
+      "columns": [
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "demographics",
+      "estimate": 3.681189742978299,
+      "ci_low": 3.2966990234948614,
+      "ci_high": 4.065680462461737,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.0861897429782994,
+      "bias_draw": 2.0861897429782994,
+      "ess": 497.15209472136763,
+      "ess_ratio": 0.9943041894427352,
+      "propensity_auroc": 0.47879457141028103,
+      "max_abs_smd": 0.09674204654429079,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "full_clinical",
+      "estimate": 1.533928738984571,
+      "ci_low": 1.337007117329006,
+      "ci_high": 1.7308503606401362,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.0610712610154287,
+      "bias_draw": -0.0610712610154287,
+      "ess": 184.60308096201317,
+      "ess_ratio": 0.36920616192402633,
+      "propensity_auroc": 0.8496415082261058,
+      "max_abs_smd": 1.0620285052253833,
+      "n_columns": 6,
+      "columns": [
+        "d_sex",
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_noise"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "prediction",
+      "estimate": -0.5518034798057314,
+      "ci_low": -0.5872503726375906,
+      "ci_high": -0.5163565869738722,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.1468034798057314,
+      "bias_draw": -2.1468034798057314,
+      "ess": 499.92426761055464,
+      "ess_ratio": 0.9998485352211093,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.39134549412672,
+      "n_columns": 6,
+      "columns": [
+        "d_severity",
+        "d_comorbidity",
+        "d_function",
+        "d_note",
+        "d_labs",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "llm_no_evidence",
+      "estimate": 3.681189742978299,
+      "ci_low": 3.2966990234948614,
+      "ci_high": 4.065680462461737,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.0861897429782994,
+      "bias_draw": 2.0861897429782994,
+      "ess": 497.15209472136763,
+      "ess_ratio": 0.9943041894427352,
+      "propensity_auroc": 0.47879457141028103,
+      "max_abs_smd": 0.09674204654429079,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "care_trace",
+      "estimate": 1.9845556114226524,
+      "ci_low": 1.4326896141325025,
+      "ci_high": 2.536421608712802,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.3895556114226526,
+      "bias_draw": 0.3895556114226526,
+      "ess": 225.9481340063071,
+      "ess_ratio": 0.4518962680126142,
+      "propensity_auroc": 0.7838966775494526,
+      "max_abs_smd": 1.0620285052253833,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "care_trace_shuffled",
+      "estimate": 5.724925377571746,
+      "ci_low": 5.506389718069588,
+      "ci_high": 5.943461037073904,
+      "truth": 1.5949999999999998,
+      "abs_error": 4.129925377571746,
+      "bias_draw": 4.129925377571746,
+      "ess": 499.98694365694485,
+      "ess_ratio": 0.9999738873138897,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.39134549412672,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_site",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "care_trace_irrelevant",
+      "estimate": 3.681189742978299,
+      "ci_low": 3.2966990234948614,
+      "ci_high": 4.065680462461737,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.0861897429782994,
+      "bias_draw": 2.0861897429782994,
+      "ess": 497.15209472136763,
+      "ess_ratio": 0.9943041894427352,
+      "propensity_auroc": 0.47879457141028103,
+      "max_abs_smd": 0.09674204654429079,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.9026025355609795,
+      "ci_low": -2.0268051830452873,
+      "ci_high": -1.7783998880766718,
+      "truth": 1.5949999999999998,
+      "abs_error": 3.497602535560979,
+      "bias_draw": -3.497602535560979,
+      "ess": 95.15123725876481,
+      "ess_ratio": 0.19030247451752963,
+      "propensity_auroc": 0.9695121951219512,
+      "max_abs_smd": 2.6828706967789264,
+      "n_columns": 3,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_note"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 1,
+      "arm": "oracle",
+      "estimate": 1.924265470002462,
+      "ci_low": 1.4561075783629058,
+      "ci_high": 2.392423361642018,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.3292654700024622,
+      "bias_draw": 0.3292654700024622,
+      "ess": 244.54825498872205,
+      "ess_ratio": 0.4890965099774441,
+      "propensity_auroc": 0.7837846488701109,
+      "max_abs_smd": 1.0620285052253833,
+      "n_columns": 2,
+      "columns": [
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "demographics",
+      "estimate": 3.4896983711082186,
+      "ci_low": 3.0906909598740224,
+      "ci_high": 3.8887057823424147,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.8946983711082188,
+      "bias_draw": 1.8946983711082188,
+      "ess": 491.9728360949626,
+      "ess_ratio": 0.9839456721899251,
+      "propensity_auroc": 0.5031434312009851,
+      "max_abs_smd": 0.09995507378866354,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "full_clinical",
+      "estimate": 1.4033837452405487,
+      "ci_low": 1.0913132596170947,
+      "ci_high": 1.7154542308640026,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.1916162547594511,
+      "bias_draw": -0.1916162547594511,
+      "ess": 112.69377489887206,
+      "ess_ratio": 0.22538754979774414,
+      "propensity_auroc": 0.8718970769330481,
+      "max_abs_smd": 1.0887042189408496,
+      "n_columns": 6,
+      "columns": [
+        "d_sex",
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_noise"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "prediction",
+      "estimate": -0.3426428571667928,
+      "ci_low": -0.37423104173535715,
+      "ci_high": -0.3110546725982285,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.9376428571667925,
+      "bias_draw": -1.9376428571667925,
+      "ess": 499.9125196476943,
+      "ess_ratio": 0.9998250392953886,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.313716996029147,
+      "n_columns": 8,
+      "columns": [
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_function",
+        "d_note",
+        "d_labs",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "llm_no_evidence",
+      "estimate": 3.4896983711082186,
+      "ci_low": 3.0906909598740224,
+      "ci_high": 3.8887057823424147,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.8946983711082188,
+      "bias_draw": 1.8946983711082188,
+      "ess": 491.9728360949626,
+      "ess_ratio": 0.9839456721899251,
+      "propensity_auroc": 0.5031434312009851,
+      "max_abs_smd": 0.09995507378866354,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "care_trace",
+      "estimate": 1.7425783581751415,
+      "ci_low": 1.4524785790461565,
+      "ci_high": 2.0326781373041265,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.14757835817514176,
+      "bias_draw": 0.14757835817514176,
+      "ess": 273.3101219538109,
+      "ess_ratio": 0.5466202439076218,
+      "propensity_auroc": 0.7488171624862273,
+      "max_abs_smd": 0.9636382467061037,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "care_trace_shuffled",
+      "estimate": 7.154825760892699,
+      "ci_low": 6.910189126345389,
+      "ci_high": 7.3994623954400085,
+      "truth": 1.5949999999999998,
+      "abs_error": 5.559825760892699,
+      "bias_draw": 5.559825760892699,
+      "ess": 499.97968368102016,
+      "ess_ratio": 0.9999593673620403,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.313716996029147,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_site",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "care_trace_irrelevant",
+      "estimate": 3.4896983711082186,
+      "ci_low": 3.0906909598740224,
+      "ci_high": 3.8887057823424147,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.8946983711082188,
+      "bias_draw": 1.8946983711082188,
+      "ess": 491.9728360949626,
+      "ess_ratio": 0.9839456721899251,
+      "propensity_auroc": 0.5031434312009851,
+      "max_abs_smd": 0.09995507378866354,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.741219319808777,
+      "ci_low": -1.8682534435737022,
+      "ci_high": -1.614185196043852,
+      "truth": 1.5949999999999998,
+      "abs_error": 3.3362193198087766,
+      "bias_draw": -3.3362193198087766,
+      "ess": 20.312974178468693,
+      "ess_ratio": 0.040625948356937384,
+      "propensity_auroc": 0.9539665564845421,
+      "max_abs_smd": 2.441088468877335,
+      "n_columns": 3,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_note"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 2,
+      "arm": "oracle",
+      "estimate": 1.752588259481995,
+      "ci_low": 1.4716764677375265,
+      "ci_high": 2.0335000512264636,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.15758825948199529,
+      "bias_draw": 0.15758825948199529,
+      "ess": 285.33408371815756,
+      "ess_ratio": 0.5706681674363151,
+      "propensity_auroc": 0.753823967852745,
+      "max_abs_smd": 0.9636382467061037,
+      "n_columns": 2,
+      "columns": [
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "demographics",
+      "estimate": 3.3831370760446724,
+      "ci_low": 3.0024125437876856,
+      "ci_high": 3.763861608301659,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.7881370760446726,
+      "bias_draw": 1.7881370760446726,
+      "ess": 493.1883355957052,
+      "ess_ratio": 0.9863766711914104,
+      "propensity_auroc": 0.49530505050505047,
+      "max_abs_smd": 0.08319051506102938,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "full_clinical",
+      "estimate": 1.72003312380197,
+      "ci_low": 1.5775649219415286,
+      "ci_high": 1.8625013256624112,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.12503312380197018,
+      "bias_draw": 0.12503312380197018,
+      "ess": 90.7651790999591,
+      "ess_ratio": 0.1815303581999182,
+      "propensity_auroc": 0.8478222222222223,
+      "max_abs_smd": 0.9617188867380503,
+      "n_columns": 6,
+      "columns": [
+        "d_sex",
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_noise"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "prediction",
+      "estimate": -0.41607959243607584,
+      "ci_low": -0.4409924543602787,
+      "ci_high": -0.391166730511873,
+      "truth": 1.5949999999999998,
+      "abs_error": 2.011079592436076,
+      "bias_draw": -2.011079592436076,
+      "ess": 499.946332974842,
+      "ess_ratio": 0.999892665949684,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.598278629893354,
+      "n_columns": 8,
+      "columns": [
+        "d_severity",
+        "d_comorbidity",
+        "d_predictor",
+        "d_site",
+        "d_function",
+        "d_note",
+        "d_labs",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "llm_no_evidence",
+      "estimate": 3.3831370760446724,
+      "ci_low": 3.0024125437876856,
+      "ci_high": 3.763861608301659,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.7881370760446726,
+      "bias_draw": 1.7881370760446726,
+      "ess": 493.1883355957052,
+      "ess_ratio": 0.9863766711914104,
+      "propensity_auroc": 0.49530505050505047,
+      "max_abs_smd": 0.08319051506102938,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "care_trace",
+      "estimate": 1.753189003213392,
+      "ci_low": 1.4990507110624276,
+      "ci_high": 2.0073272953643566,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.15818900321339235,
+      "bias_draw": 0.15818900321339235,
+      "ess": 322.13298755223553,
+      "ess_ratio": 0.644265975104471,
+      "propensity_auroc": 0.7504,
+      "max_abs_smd": 0.9617188867380503,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "care_trace_shuffled",
+      "estimate": 5.819525965693377,
+      "ci_low": 5.553891083197461,
+      "ci_high": 6.085160848189294,
+      "truth": 1.5949999999999998,
+      "abs_error": 4.224525965693378,
+      "bias_draw": 4.224525965693378,
+      "ess": 499.9848991490716,
+      "ess_ratio": 0.9999697982981433,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.598278629893354,
+      "n_columns": 4,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_site",
+        "d_proxy"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "care_trace_irrelevant",
+      "estimate": 3.3831370760446724,
+      "ci_low": 3.0024125437876856,
+      "ci_high": 3.763861608301659,
+      "truth": 1.5949999999999998,
+      "abs_error": 1.7881370760446726,
+      "bias_draw": 1.7881370760446726,
+      "ess": 493.1883355957052,
+      "ess_ratio": 0.9863766711914104,
+      "propensity_auroc": 0.49530505050505047,
+      "max_abs_smd": 0.08319051506102938,
+      "n_columns": 2,
+      "columns": [
+        "d_age",
+        "d_sex"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.7889418674151694,
+      "ci_low": -1.9102665433840678,
+      "ci_high": -1.667617191446271,
+      "truth": 1.5949999999999998,
+      "abs_error": 3.383941867415169,
+      "bias_draw": -3.383941867415169,
+      "ess": 106.02696195071488,
+      "ess_ratio": 0.21205392390142974,
+      "propensity_auroc": 0.961519191919192,
+      "max_abs_smd": 2.517502303179247,
+      "n_columns": 3,
+      "columns": [
+        "d_age",
+        "d_sex",
+        "d_note"
+      ]
+    },
+    {
+      "graph": "dev",
+      "seed": 3,
+      "arm": "oracle",
+      "estimate": 1.7793033006518135,
+      "ci_low": 1.5244850008420296,
+      "ci_high": 2.0341216004615976,
+      "truth": 1.5949999999999998,
+      "abs_error": 0.18430330065181377,
+      "bias_draw": 0.18430330065181377,
+      "ess": 318.8117785314866,
+      "ess_ratio": 0.6376235570629732,
+      "propensity_auroc": 0.7520808080808079,
+      "max_abs_smd": 0.9617188867380503,
+      "n_columns": 2,
+      "columns": [
+        "d_severity",
+        "d_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "demographics",
+      "estimate": 4.49435460620987,
+      "ci_low": 4.113438155302846,
+      "ci_high": 4.875271057116895,
+      "truth": 1.845,
+      "abs_error": 2.6493546062098705,
+      "bias_draw": 2.6493546062098705,
+      "ess": 496.6269290444774,
+      "ess_ratio": 0.9932538580889547,
+      "propensity_auroc": 0.5092917166866746,
+      "max_abs_smd": 0.1515682598449301,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "full_clinical",
+      "estimate": 1.758976177312165,
+      "ci_low": 1.6152866533444135,
+      "ci_high": 1.9026657012799166,
+      "truth": 1.845,
+      "abs_error": 0.08602382268783493,
+      "bias_draw": -0.08602382268783493,
+      "ess": 193.39566519996947,
+      "ess_ratio": 0.38679133039993896,
+      "propensity_auroc": 0.8676430572228891,
+      "max_abs_smd": 1.4046228504474212,
+      "n_columns": 6,
+      "columns": [
+        "h_sex",
+        "h_severity",
+        "h_comorbidity",
+        "h_predictor",
+        "h_site",
+        "h_noise"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "prediction",
+      "estimate": -0.44078587884252407,
+      "ci_low": -0.4677861630796398,
+      "ci_high": -0.4137855946054083,
+      "truth": 1.845,
+      "abs_error": 2.285785878842524,
+      "bias_draw": -2.285785878842524,
+      "ess": 499.9083424989418,
+      "ess_ratio": 0.9998166849978836,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.279601750968304,
+      "n_columns": 6,
+      "columns": [
+        "h_severity",
+        "h_comorbidity",
+        "h_function",
+        "h_note",
+        "h_labs",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "llm_no_evidence",
+      "estimate": 4.49435460620987,
+      "ci_low": 4.113438155302846,
+      "ci_high": 4.875271057116895,
+      "truth": 1.845,
+      "abs_error": 2.6493546062098705,
+      "bias_draw": 2.6493546062098705,
+      "ess": 496.6269290444774,
+      "ess_ratio": 0.9932538580889547,
+      "propensity_auroc": 0.5092917166866746,
+      "max_abs_smd": 0.1515682598449301,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "care_trace",
+      "estimate": 1.774258713958459,
+      "ci_low": 1.5681994315221466,
+      "ci_high": 1.9803179963947712,
+      "truth": 1.845,
+      "abs_error": 0.07074128604154106,
+      "bias_draw": -0.07074128604154106,
+      "ess": 294.76260527698645,
+      "ess_ratio": 0.5895252105539729,
+      "propensity_auroc": 0.8286354541816727,
+      "max_abs_smd": 1.4046228504474212,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "care_trace_shuffled",
+      "estimate": 7.4193591229648375,
+      "ci_low": 7.149229494611896,
+      "ci_high": 7.6894887513177785,
+      "truth": 1.845,
+      "abs_error": 5.574359122964838,
+      "bias_draw": 5.574359122964838,
+      "ess": 499.9882270710475,
+      "ess_ratio": 0.999976454142095,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.279601750968304,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_site",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "care_trace_irrelevant",
+      "estimate": 4.49435460620987,
+      "ci_low": 4.113438155302846,
+      "ci_high": 4.875271057116895,
+      "truth": 1.845,
+      "abs_error": 2.6493546062098705,
+      "bias_draw": 2.6493546062098705,
+      "ess": 496.6269290444774,
+      "ess_ratio": 0.9932538580889547,
+      "propensity_auroc": 0.5092917166866746,
+      "max_abs_smd": 0.1515682598449301,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.6285337145602365,
+      "ci_low": -1.7021079195169762,
+      "ci_high": -1.554959509603497,
+      "truth": 1.845,
+      "abs_error": 3.4735337145602365,
+      "bias_draw": -3.4735337145602365,
+      "ess": 187.29351247599357,
+      "ess_ratio": 0.37458702495198715,
+      "propensity_auroc": 0.982280912364946,
+      "max_abs_smd": 2.9496665031575846,
+      "n_columns": 3,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_note"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 0,
+      "arm": "oracle",
+      "estimate": 1.766834885737827,
+      "ci_low": 1.5751227983776215,
+      "ci_high": 1.9585469730980327,
+      "truth": 1.845,
+      "abs_error": 0.07816511426217287,
+      "bias_draw": -0.07816511426217287,
+      "ess": 311.86432203581575,
+      "ess_ratio": 0.6237286440716315,
+      "propensity_auroc": 0.8309883953581433,
+      "max_abs_smd": 1.4046228504474212,
+      "n_columns": 2,
+      "columns": [
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "demographics",
+      "estimate": 4.5388716305381065,
+      "ci_low": 4.146254312379179,
+      "ci_high": 4.931488948697034,
+      "truth": 1.845,
+      "abs_error": 2.6938716305381067,
+      "bias_draw": 2.6938716305381067,
+      "ess": 495.33779275582896,
+      "ess_ratio": 0.9906755855116579,
+      "propensity_auroc": 0.5065957991803278,
+      "max_abs_smd": 0.16150214722586126,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "full_clinical",
+      "estimate": 1.827045644533976,
+      "ci_low": 1.671994574899959,
+      "ci_high": 1.982096714167993,
+      "truth": 1.845,
+      "abs_error": 0.017954355466023975,
+      "bias_draw": -0.017954355466023975,
+      "ess": 177.21136444531888,
+      "ess_ratio": 0.35442272889063775,
+      "propensity_auroc": 0.8695088370901639,
+      "max_abs_smd": 1.3090859192884727,
+      "n_columns": 6,
+      "columns": [
+        "h_sex",
+        "h_severity",
+        "h_comorbidity",
+        "h_predictor",
+        "h_site",
+        "h_noise"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "prediction",
+      "estimate": -0.4513393155772282,
+      "ci_low": -0.4882920284571606,
+      "ci_high": -0.41438660269729577,
+      "truth": 1.845,
+      "abs_error": 2.296339315577228,
+      "bias_draw": -2.296339315577228,
+      "ess": 499.9259241984637,
+      "ess_ratio": 0.9998518483969274,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.576643118547732,
+      "n_columns": 6,
+      "columns": [
+        "h_severity",
+        "h_comorbidity",
+        "h_function",
+        "h_note",
+        "h_labs",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "llm_no_evidence",
+      "estimate": 4.5388716305381065,
+      "ci_low": 4.146254312379179,
+      "ci_high": 4.931488948697034,
+      "truth": 1.845,
+      "abs_error": 2.6938716305381067,
+      "bias_draw": 2.6938716305381067,
+      "ess": 495.33779275582896,
+      "ess_ratio": 0.9906755855116579,
+      "propensity_auroc": 0.5065957991803278,
+      "max_abs_smd": 0.16150214722586126,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "care_trace",
+      "estimate": 2.538563546736869,
+      "ci_low": 1.3655882420236778,
+      "ci_high": 3.7115388514500602,
+      "truth": 1.845,
+      "abs_error": 0.693563546736869,
+      "bias_draw": 0.693563546736869,
+      "ess": 93.81211524783673,
+      "ess_ratio": 0.18762423049567345,
+      "propensity_auroc": 0.8298700051229507,
+      "max_abs_smd": 1.3090859192884727,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "care_trace_shuffled",
+      "estimate": 8.550575424666603,
+      "ci_low": 8.306044674281395,
+      "ci_high": 8.79510617505181,
+      "truth": 1.845,
+      "abs_error": 6.705575424666603,
+      "bias_draw": 6.705575424666603,
+      "ess": 499.98916487009274,
+      "ess_ratio": 0.9999783297401855,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 20.576643118547732,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_site",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "care_trace_irrelevant",
+      "estimate": 4.5388716305381065,
+      "ci_low": 4.146254312379179,
+      "ci_high": 4.931488948697034,
+      "truth": 1.845,
+      "abs_error": 2.6938716305381067,
+      "bias_draw": 2.6938716305381067,
+      "ess": 495.33779275582896,
+      "ess_ratio": 0.9906755855116579,
+      "propensity_auroc": 0.5065957991803278,
+      "max_abs_smd": 0.16150214722586126,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.714296073709796,
+      "ci_low": -1.9124384453226624,
+      "ci_high": -1.5161537020969298,
+      "truth": 1.845,
+      "abs_error": 3.5592960737097963,
+      "bias_draw": -3.5592960737097963,
+      "ess": 59.21647914754083,
+      "ess_ratio": 0.11843295829508166,
+      "propensity_auroc": 0.9792520491803279,
+      "max_abs_smd": 2.9815138679963735,
+      "n_columns": 3,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_note"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 1,
+      "arm": "oracle",
+      "estimate": 2.371120961137537,
+      "ci_low": 1.484895325483158,
+      "ci_high": 3.257346596791916,
+      "truth": 1.845,
+      "abs_error": 0.526120961137537,
+      "bias_draw": 0.526120961137537,
+      "ess": 140.10198937868358,
+      "ess_ratio": 0.2802039787573672,
+      "propensity_auroc": 0.8292776639344263,
+      "max_abs_smd": 1.3090859192884727,
+      "n_columns": 2,
+      "columns": [
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "demographics",
+      "estimate": 4.341591538086701,
+      "ci_low": 3.9382935038686178,
+      "ci_high": 4.744889572304784,
+      "truth": 1.845,
+      "abs_error": 2.496591538086701,
+      "bias_draw": 2.496591538086701,
+      "ess": 492.16841725929345,
+      "ess_ratio": 0.9843368345185869,
+      "propensity_auroc": 0.5067611283643891,
+      "max_abs_smd": 0.11223661307069059,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "full_clinical",
+      "estimate": 1.6196800593823,
+      "ci_low": 1.0863677133432719,
+      "ci_high": 2.152992405421328,
+      "truth": 1.845,
+      "abs_error": 0.2253199406177,
+      "bias_draw": -0.2253199406177,
+      "ess": 128.51534849609612,
+      "ess_ratio": 0.2570306969921922,
+      "propensity_auroc": 0.8576928053830228,
+      "max_abs_smd": 1.1627429225040498,
+      "n_columns": 6,
+      "columns": [
+        "h_sex",
+        "h_severity",
+        "h_comorbidity",
+        "h_predictor",
+        "h_site",
+        "h_noise"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "prediction",
+      "estimate": -0.45277839604761894,
+      "ci_low": -0.4761966814390236,
+      "ci_high": -0.42936011065621427,
+      "truth": 1.845,
+      "abs_error": 2.297778396047619,
+      "bias_draw": -2.297778396047619,
+      "ess": 499.8779741774541,
+      "ess_ratio": 0.9997559483549082,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.302897153521496,
+      "n_columns": 7,
+      "columns": [
+        "h_severity",
+        "h_comorbidity",
+        "h_site",
+        "h_function",
+        "h_note",
+        "h_labs",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "llm_no_evidence",
+      "estimate": 4.341591538086701,
+      "ci_low": 3.9382935038686178,
+      "ci_high": 4.744889572304784,
+      "truth": 1.845,
+      "abs_error": 2.496591538086701,
+      "bias_draw": 2.496591538086701,
+      "ess": 492.16841725929345,
+      "ess_ratio": 0.9843368345185869,
+      "propensity_auroc": 0.5067611283643891,
+      "max_abs_smd": 0.11223661307069059,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "care_trace",
+      "estimate": 1.9492936437939365,
+      "ci_low": 1.5094416945599578,
+      "ci_high": 2.3891455930279153,
+      "truth": 1.845,
+      "abs_error": 0.10429364379393657,
+      "bias_draw": 0.10429364379393657,
+      "ess": 146.8144368035801,
+      "ess_ratio": 0.29362887360716017,
+      "propensity_auroc": 0.789353649068323,
+      "max_abs_smd": 1.1627429225040498,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "care_trace_shuffled",
+      "estimate": 7.24805188387611,
+      "ci_low": 6.998066277331467,
+      "ci_high": 7.498037490420754,
+      "truth": 1.845,
+      "abs_error": 5.403051883876111,
+      "bias_draw": 5.403051883876111,
+      "ess": 499.9826389166144,
+      "ess_ratio": 0.9999652778332289,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.302897153521496,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_site",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "care_trace_irrelevant",
+      "estimate": 4.341591538086701,
+      "ci_low": 3.9382935038686178,
+      "ci_high": 4.744889572304784,
+      "truth": 1.845,
+      "abs_error": 2.496591538086701,
+      "bias_draw": 2.496591538086701,
+      "ess": 492.16841725929345,
+      "ess_ratio": 0.9843368345185869,
+      "propensity_auroc": 0.5067611283643891,
+      "max_abs_smd": 0.11223661307069059,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.8867466116677978,
+      "ci_low": -2.1054801206503155,
+      "ci_high": -1.6680131026852798,
+      "truth": 1.845,
+      "abs_error": 3.7317466116677975,
+      "bias_draw": -3.7317466116677975,
+      "ess": 6.833250796401807,
+      "ess_ratio": 0.013666501592803615,
+      "propensity_auroc": 0.969429347826087,
+      "max_abs_smd": 2.79115658562972,
+      "n_columns": 3,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_note"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 2,
+      "arm": "oracle",
+      "estimate": 1.9357318154661196,
+      "ci_low": 1.4971918973157006,
+      "ci_high": 2.3742717336165384,
+      "truth": 1.845,
+      "abs_error": 0.09073181546611964,
+      "bias_draw": 0.09073181546611964,
+      "ess": 147.19080433367418,
+      "ess_ratio": 0.29438160866734836,
+      "propensity_auroc": 0.7960177277432713,
+      "max_abs_smd": 1.1627429225040498,
+      "n_columns": 2,
+      "columns": [
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "demographics",
+      "estimate": 4.073621350954536,
+      "ci_low": 3.687351828713146,
+      "ci_high": 4.459890873195926,
+      "truth": 1.845,
+      "abs_error": 2.228621350954536,
+      "bias_draw": 2.228621350954536,
+      "ess": 494.9024818033928,
+      "ess_ratio": 0.9898049636067856,
+      "propensity_auroc": 0.4751254619096028,
+      "max_abs_smd": 0.0331434391021675,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "full_clinical",
+      "estimate": 2.011327296604798,
+      "ci_low": 1.8125778231620762,
+      "ci_high": 2.21007677004752,
+      "truth": 1.845,
+      "abs_error": 0.16632729660479817,
+      "bias_draw": 0.16632729660479817,
+      "ess": 54.38842073063107,
+      "ess_ratio": 0.10877684146126214,
+      "propensity_auroc": 0.8477352309951429,
+      "max_abs_smd": 1.1464618304103875,
+      "n_columns": 6,
+      "columns": [
+        "h_sex",
+        "h_severity",
+        "h_comorbidity",
+        "h_predictor",
+        "h_site",
+        "h_noise"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "prediction",
+      "estimate": -0.46413573701347355,
+      "ci_low": -0.4922093785641825,
+      "ci_high": -0.4360620954627646,
+      "truth": 1.845,
+      "abs_error": 2.3091357370134737,
+      "bias_draw": -2.3091357370134737,
+      "ess": 499.91959862362927,
+      "ess_ratio": 0.9998391972472586,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.565258482459235,
+      "n_columns": 6,
+      "columns": [
+        "h_severity",
+        "h_comorbidity",
+        "h_function",
+        "h_note",
+        "h_labs",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "llm_no_evidence",
+      "estimate": 4.073621350954536,
+      "ci_low": 3.687351828713146,
+      "ci_high": 4.459890873195926,
+      "truth": 1.845,
+      "abs_error": 2.228621350954536,
+      "bias_draw": 2.228621350954536,
+      "ess": 494.9024818033928,
+      "ess_ratio": 0.9898049636067856,
+      "propensity_auroc": 0.4751254619096028,
+      "max_abs_smd": 0.0331434391021675,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "care_trace",
+      "estimate": 1.9234776575550918,
+      "ci_low": 1.7019881748714698,
+      "ci_high": 2.144967140238714,
+      "truth": 1.845,
+      "abs_error": 0.07847765755509184,
+      "bias_draw": 0.07847765755509184,
+      "ess": 210.51458280055277,
+      "ess_ratio": 0.42102916560110554,
+      "propensity_auroc": 0.7913862935889366,
+      "max_abs_smd": 1.1464618304103875,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_severity",
+        "h_comorbidity"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "care_trace_shuffled",
+      "estimate": 6.71721691548246,
+      "ci_low": 6.432271138662805,
+      "ci_high": 7.002162692302115,
+      "truth": 1.845,
+      "abs_error": 4.87221691548246,
+      "bias_draw": 4.87221691548246,
+      "ess": 499.9841990202047,
+      "ess_ratio": 0.9999683980404094,
+      "propensity_auroc": 1.0,
+      "max_abs_smd": 19.565258482459235,
+      "n_columns": 4,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_site",
+        "h_proxy"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "care_trace_irrelevant",
+      "estimate": 4.073621350954536,
+      "ci_low": 3.687351828713146,
+      "ci_high": 4.459890873195926,
+      "truth": 1.845,
+      "abs_error": 2.228621350954536,
+      "bias_draw": 2.228621350954536,
+      "ess": 494.9024818033928,
+      "ess_ratio": 0.9898049636067856,
+      "propensity_auroc": 0.4751254619096028,
+      "max_abs_smd": 0.0331434391021675,
+      "n_columns": 2,
+      "columns": [
+        "h_age",
+        "h_sex"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "care_trace_incorrect",
+      "estimate": -1.562803873355285,
+      "ci_low": -1.7768675266706442,
+      "ci_high": -1.3487402200399257,
+      "truth": 1.845,
+      "abs_error": 3.407803873355285,
+      "bias_draw": -3.407803873355285,
+      "ess": 34.18382356760065,
+      "ess_ratio": 0.0683676471352013,
+      "propensity_auroc": 0.9737135111584451,
+      "max_abs_smd": 2.761025815788994,
+      "n_columns": 3,
+      "columns": [
+        "h_age",
+        "h_sex",
+        "h_note"
+      ]
+    },
+    {
+      "graph": "heldout",
+      "seed": 3,
+      "arm": "oracle",
+      "estimate": 1.929636633870155,
+      "ci_low": 1.6990277376396195,
+      "ci_high": 2.16024553010069,
+      "truth": 1.845,
+      "abs_error": 0.08463663387015496,
+      "bias_draw": 0.08463663387015496,
+      "ess": 224.93059529817486,
+      "ess_ratio": 0.4498611905963497,
+      "propensity_auroc": 0.7922899420696776,
+      "max_abs_smd": 1.1464618304103875,
+      "n_columns": 2,
+      "columns": [
+        "h_severity",
+        "h_comorbidity"
+      ]
+    }
+  ]
+}

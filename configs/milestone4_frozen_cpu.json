@@ -1,0 +1,22 @@
+{
+  "role_backend": "development_reader",
+  "run_llm": false,
+  "verify_freeze": true,
+  "splits": ["dev", "heldout"],
+  "structures": [
+    "predictors_help",
+    "strong_instrument",
+    "collider_bias",
+    "mediator_bias",
+    "leakage",
+    "mixed"
+  ],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "retrieve_k": 3,
+  "prediction_abs_corr_min": 0.35,
+  "output": "milestone4_frozen_cpu.json",
+  "notes": "Adds the pretreatment baseline and the pretreatment-only prediction screen. Does not overwrite milestone4_extended_results.json or milestone4_results.json. Does not retune the 0.35 screen. No Qwen weights and no All of Us rows."
+}

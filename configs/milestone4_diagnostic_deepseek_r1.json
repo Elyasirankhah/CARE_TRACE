@@ -1,0 +1,7 @@
+{
+  "fit_heldout_ate": false,
+  "max_new_tokens": 4096,
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "models": ["deepseek-r1-qwen-32b"],
+  "output": "milestone4_diagnostic_deepseek_r1_results.json"
+}

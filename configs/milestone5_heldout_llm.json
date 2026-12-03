@@ -1,0 +1,12 @@
+{
+  "graphs": ["arrival_clock", "face_sheet_clock", "arrival_leak"],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "prediction_abs_corr_min": 0.35,
+  "decision_cache": "outputs/milestone5_heldout_decisions.json",
+  "output": "milestone5_heldout_llm.json",
+  "read_all_of_us": false,
+  "notes": "Same held-out graphs and estimators as milestone5_heldout_cpu.json, plus the cached gpt-oss-120b and qwen3-235b-awq decisions. One completion per model, arm, and case. Models are not ranked by treatment-effect error."
+}

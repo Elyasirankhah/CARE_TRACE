@@ -1,0 +1,21 @@
+{
+  "graphs": [
+    "ward_panel",
+    "bay_instrument",
+    "index_collider",
+    "transfer_path",
+    "mixed_board",
+    "response_curve"
+  ],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "workers": 6,
+  "scripted_probes": true,
+  "write_cate": true,
+  "cate_output": "milestone6_cate.npz",
+  "output": "milestone6_cpu.json",
+  "read_all_of_us": false,
+  "notes": "Statistical arms and scripted policy probes. Language-model decisions are not in this file. Coefficients are frozen in milestone6_simulation.FROZEN_SPEC."
+}

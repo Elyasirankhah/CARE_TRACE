@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv_embed/
+data/
+.cache/
+*.parquet
+*.csv
+*.pkl
+*.RData
+*.rda
+.ipynb_checkpoints/
+outputs/milestone6_llm.json
+outputs/clinical_*.json

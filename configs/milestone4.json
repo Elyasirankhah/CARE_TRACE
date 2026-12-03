@@ -1,0 +1,13 @@
+{
+  "role_backend": "development_reader",
+  "embedding_backend": "hashing",
+  "device": "cpu",
+  "graphs": ["dev", "heldout"],
+  "seeds": [0, 1, 2, 3],
+  "n": 500,
+  "n_splits": 5,
+  "clip": 0.001,
+  "retrieve_k": 3,
+  "prediction_abs_corr_min": 0.35,
+  "notes": "CPU development run. The development reader is not Qwen3-8B. The hashing embedder is not Qwen3-Embedding-0.6B. Threshold 0.35 was declared before the held-out fit. No All of Us rows are read."
+}

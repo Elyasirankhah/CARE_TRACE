@@ -1,0 +1,7 @@
+{
+  "fit_heldout_ate": false,
+  "max_new_tokens": 800,
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "models": ["qwen3-32b"],
+  "output": "milestone4_diagnostic_qwen3_32b_results.json"
+}

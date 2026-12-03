@@ -1,0 +1,25 @@
+{
+  "role_backend": "qwen3-8b",
+  "role_model": "Qwen/Qwen3-8B",
+  "run_llm": true,
+  "verify_freeze": true,
+  "device": "cuda",
+  "embedding_device": "cuda",
+  "splits": ["heldout"],
+  "structures": [
+    "predictors_help",
+    "strong_instrument",
+    "collider_bias",
+    "mediator_bias",
+    "leakage",
+    "mixed"
+  ],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "retrieve_k": 3,
+  "prediction_abs_corr_min": 0.35,
+  "output": "milestone4_qwen_extended_results.json",
+  "notes": "One B200. Held-out only. Seven Qwen3-8B arms share this prompt, these passages, k=3, bonus off, and cross-fit AIPW. Classifications are cached by structure and evidence mode. Run the smoke job first. Does not overwrite the CPU result files."
+}

@@ -1,0 +1,21 @@
+{
+  "role_backend": "development_reader",
+  "run_llm": false,
+  "splits": ["dev", "heldout"],
+  "structures": [
+    "predictors_help",
+    "strong_instrument",
+    "collider_bias",
+    "mediator_bias",
+    "leakage",
+    "mixed"
+  ],
+  "sample_sizes": [500, 1000, 5000],
+  "seed_count": 30,
+  "n_splits": 5,
+  "clip": 0.001,
+  "retrieve_k": 3,
+  "prediction_abs_corr_min": 0.35,
+  "output": "milestone4_extended_results.json",
+  "notes": "CPU extended benchmark. Hashing embeddings, no identifier bonus on the main retrieval score, no Qwen weights, no All of Us rows. The 0.35 screen was not retuned on these results. Dev passages are scored for retrieval only."
+}

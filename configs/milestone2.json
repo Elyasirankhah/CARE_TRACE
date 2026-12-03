@@ -1,0 +1,25 @@
+{
+  "n_splits": 5,
+  "propensity_clip": 0.001,
+  "device": "cpu",
+  "pca_variance": 0.9,
+  "encoder": {
+    "hidden": 32,
+    "latent": "same_as_clinical",
+    "epochs": 80,
+    "batch_size": 128,
+    "learning_rate": 0.01,
+    "weight_decay": 0.0,
+    "objective": "reconstruct clinical columns; treatment and outcome are not inputs",
+    "selection_note": "Learning rate 0.01 and 80 epochs were chosen from reconstruction error on synthetic covariates, before any treatment-effect estimate."
+  },
+  "toy": {
+    "n": 800,
+    "tau": 1.0,
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  "ihdp": {
+    "replication_start": 1,
+    "replication_end": 10
+  }
+}
