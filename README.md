@@ -6,8 +6,9 @@
 [![Benchmarks](https://img.shields.io/badge/benchmarks-synthetic%20%7C%20IHDP-1F7A4D)](#)
 [![Models](https://img.shields.io/badge/models-gpt--oss--120B%20%7C%20Qwen3--235B-B9770E)](#)
 [![Status](https://img.shields.io/badge/results-frozen-7F8C8D)](#)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Evidence-grounded covariate decisions and the estimators that score them.
+**CARE-TRACE** is an AI tool that uses literature-grounded language models to label which covariates to adjust on in observational studies. It helps you check those suggestions on synthetic benchmarks and on longitudinal causal estimators before you rely on them in real analyses.
 
 ![Study overview](figures/overview.png)
 
@@ -36,3 +37,7 @@ The job scripts are in `scripts/`. Each one reads one file in `configs/`. Set th
 | `tests/` | Synthetic checks |
 | `configs/` | Settings used by the job scripts |
 | `scripts/` | One-GPU job scripts |
+
+## License
+
+This project is released under the [MIT License](LICENSE).
