@@ -8,7 +8,8 @@
 [![Status](https://img.shields.io/badge/results-frozen-7F8C8D)](#)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**CARE-TRACE** is an AI tool that uses literature-grounded language models to label which covariates to adjust on in observational studies. It helps you check those suggestions on synthetic benchmarks and on longitudinal causal estimators before you rely on them in real analyses.
+**CARE-TRACE** is an AI tool that uses literature-grounded language models to label which covariates to adjust on in observational studies. It helps you check those suggestions on synthetic benchmarks and on longitudinal causal estimators before you rely on them in real analyses. The figure below shows the end-to-end workflow: the clinical question, the longitudinal risk contrast, group-specific checks, and the LLM covariate audit.
+
 
 ![Study overview](figures/overview.png)
 
