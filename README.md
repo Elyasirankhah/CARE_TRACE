@@ -3,6 +3,7 @@
 Audit a literature-grounded covariate decision before anyone treats the include list as an adjustment set.
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org/)
+[![PyPI](https://img.shields.io/pypi/v/caretrace)](https://pypi.org/project/caretrace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 CARE-TRACE retrieves passages, applies the study's include / exclude / unresolved rule, and scores a decision on synthetic data where the effect is known. A completed include can be the wrong include. The package does not certify a causal adjustment, and it does not recommend a treatment.
@@ -10,11 +11,19 @@ CARE-TRACE retrieves passages, applies the study's include / exclude / unresolve
 ![CARE-TRACE workflow](figures/caretrace-flowchart.png)
 
 ```bash
-pip install -e .
+pip install caretrace
 caretrace demo
 ```
 
+Package: https://pypi.org/project/caretrace/
+
 `caretrace demo` builds two synthetic passages, labels one cited record and one citation that was not shown, and fits a cross-validated augmented inverse-probability estimate on a synthetic draw. Nothing in that command reads a patient file or calls an external model.
+
+From a clone of this repository:
+
+```bash
+pip install -e .
+```
 
 ## What the package does
 
@@ -49,7 +58,7 @@ That call returns `"include"`. The same record with a citation that was not show
 Local embedding models and FAISS are optional:
 
 ```bash
-pip install -e ".[local]"
+pip install "caretrace[local]"
 ```
 
 The base install uses the hashing embedder in the demo. That embedder is a deterministic stand-in. The study embedding was `Qwen/Qwen3-Embedding-0.6B`.
@@ -69,6 +78,6 @@ python -m pytest tests/test_audit.py
 
 ## Citation
 
-The journal record and its DOI will be added when the tagged release is archived. Until then, cite the software repository:
+Cite the software repository:
 
 https://github.com/Elyasirankhah/CARE_TRACE
