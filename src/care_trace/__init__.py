@@ -1,7 +1,7 @@
-"""CARE-TRACE: evidence-grounded causal estimation utilities.
+"""CARE-TRACE: an audit of literature-grounded covariate decisions.
 
-This package is a new implementation. It does not import or modify the
-original TBI notebooks.
+An include list is not a validated adjustment set. This package does not
+read a participant table and does not call an external model.
 """
 
 __version__ = "0.1.0"

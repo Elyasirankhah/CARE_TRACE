@@ -1,46 +1,74 @@
 # CARE-TRACE
 
+Audit a literature-grounded covariate decision before anyone treats the include list as an adjustment set.
+
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC)](https://docs.pytest.org/)
-[![Estimators](https://img.shields.io/badge/estimators-AIPW%20%7C%20IPW-6C3483)](#)
-[![Benchmarks](https://img.shields.io/badge/benchmarks-synthetic%20%7C%20IHDP-1F7A4D)](#)
-[![Models](https://img.shields.io/badge/models-gpt--oss--120B%20%7C%20Qwen3--235B-B9770E)](#)
-[![Status](https://img.shields.io/badge/results-frozen-7F8C8D)](#)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**CARE-TRACE** is an AI tool that uses literature-grounded language models to label which covariates to adjust on in observational studies. It helps you check those suggestions on synthetic benchmarks and on longitudinal causal estimators before you rely on them in real analyses. The figure below shows the end-to-end workflow: the clinical question, the longitudinal risk contrast, group-specific checks, and the LLM covariate audit.
+CARE-TRACE retrieves passages, applies the study's include / exclude / unresolved rule, and scores a decision on synthetic data where the effect is known. A completed include can be the wrong include. The package does not certify a causal adjustment, and it does not recommend a treatment.
 
+![CARE-TRACE workflow](figures/caretrace-flowchart.png)
 
-The figure below shows the end-to-end workflow: the clinical question, the longitudinal risk contrast, group-specific checks, and the LLM covariate audit.
-
-![Study overview](figures/overview.png)
-
-## Setup
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-$env:PYTHONPATH = "src"
+```bash
+pip install -e .
+caretrace demo
 ```
 
-## Run
+`caretrace demo` builds two synthetic passages, labels one cited record and one citation that was not shown, and fits a cross-validated augmented inverse-probability estimate on a synthetic draw. Nothing in that command reads a patient file or calls an external model.
 
-```powershell
-python -m pytest
-```
+## What the package does
 
-The job scripts are in `scripts/`. Each one reads one file in `configs/`. Set the Slurm account before submit, and point `CARETRACE_PYTHON` at the environment that has the pinned torch build.
-
-## Layout
-
-| Path | Role |
+| Piece | Where |
 | --- | --- |
-| `src/care_trace/` | Estimators, simulations, retrieval, and runners |
-| `tests/` | Synthetic checks |
-| `configs/` | Settings used by the job scripts |
-| `scripts/` | One-GPU job scripts |
+| BM25, top 3, identifier bonus off | `care_trace.audit.bm25_hits` |
+| Embedding scores as a dot product of L2-normalized vectors | `care_trace.audit.embedding_hits` |
+| Include, exclude, or unresolved | `care_trace.audit.label_decision` |
+| Baseline report, with non-baseline covariates removed | `care_trace.audit.covariate_report` |
+| Synthetic effect and cross-fit AIPW | `care_trace.designs`, `care_trace.aipw` |
+| Worked example | `examples/synthetic_audit.py` |
 
-## License
+```python
+from care_trace.audit import label_decision
 
-This project is released under the [MIT License](LICENSE).
+label_decision(
+    {
+        "truncated": False,
+        "json_valid": True,
+        "generated_role": "confounder",
+        "final_adjustment": "adjust",
+        "generated_citations": ["age:relevant"],
+        "known_timing": "baseline",
+    },
+    shown_ids={"age:relevant"},
+    arm="bm25",
+)
+```
+
+That call returns `"include"`. The same record with a citation that was not shown returns `"unresolved"`. `covariate_report` always sets `validated_causal_estimate` to false.
+
+Local embedding models and FAISS are optional:
+
+```bash
+pip install -e ".[local]"
+```
+
+The base install uses the hashing embedder in the demo. That embedder is a deterministic stand-in. The study embedding was `Qwen/Qwen3-Embedding-0.6B`.
+
+## What stays out of this install
+
+The All of Us reproduction is the cohort notebook and the job scripts in `scripts/`. Those scripts are not installed by `pip`. Do not put participant-level rows, clinical JSON from the workbench, or an API key in this repository. Do not send participant text to an external model API.
+
+`requirements.txt` is the pinned research environment, including torch. The installable package does not require torch.
+
+## Tests
+
+```bash
+pip install -e ".[dev]"
+python -m pytest tests/test_audit.py
+```
+
+## Citation
+
+The journal record and its DOI will be added when the tagged release is archived. Until then, cite the software repository:
+
+https://github.com/Elyasirankhah/CARE_TRACE

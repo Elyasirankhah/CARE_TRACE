@@ -1,8 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "care-trace"
+name = "caretrace"
 version = "0.1.0"
-description = "Evidence-grounded causal estimation. First-pass audit and synthetic tests."
+description = "Audit literature-grounded covariate decisions. An include list is not a validated adjustment set."
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
+authors = [{ name = "Elyas Irankhah" }]
+keywords = ["causal-inference", "covariate-selection", "retrieval", "audit"]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "scipy>=1.11",
+]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+]
+
+[project.urls]
+Homepage = "https://github.com/Elyasirankhah/CARE_TRACE"
+Repository = "https://github.com/Elyasirankhah/CARE_TRACE"
+
+[project.scripts]
+caretrace = "care_trace.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+local = ["torch>=2.2", "sentence-transformers>=3.0", "faiss-cpu>=1.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["care_trace*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

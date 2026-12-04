@@ -10,5 +10,7 @@ data/
 *.RData
 *.rda
 .ipynb_checkpoints/
-outputs/milestone6_llm.json
-outputs/clinical_*.json
+outputs/
+*.egg-info/
+dist/
+build/
